@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garba Night QR Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="html5-qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.svg" alt="Garba Night Logo" class="logo">
+        </header>
+
+        <main>
+            <div id="scanner-controls" class="glass-card">
+                <button id="start-scan-btn" class="btn">Start Camera</button>
+                <button id="stop-scan-btn" class="btn hidden" style="background-color: var(--error); color: white;">Stop Camera</button>
+            </div>
+
+            <div id="reader-container" class="glass-card hidden" style="position: relative; overflow: hidden;">
+                <div id="reader"></div>
+                <div id="scanner-laser" class="hidden"></div>
+            </div>
+
+            <div id="result-container" class="glass-card hidden">
+                <h2 id="result-status">Scanning...</h2>
+                <div id="participant-details" class="details-card hidden">
+                    <p><strong>Name:</strong> <span id="p-name">-</span></p>
+                    <p><strong>Roll/ID:</strong> <span id="p-roll">-</span></p>
+                    <p><strong>Email:</strong> <span id="p-email">-</span></p>
+                </div>
+                <button id="scan-again-btn" class="btn hidden">Scan Another Ticket</button>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

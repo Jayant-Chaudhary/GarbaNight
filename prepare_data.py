@@ -1,0 +1,54 @@
+import os
+import pandas as pd
+from dotenv import load_dotenv
+from supabase import create_client, Client
+
+load_dotenv()
+
+SUPABASE_URL = os.environ.get("SUPABASE_URL")
+SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
+TABLE_NAME = os.environ.get("SUPABASE_TABLE_NAME", "attendees")
+INPUT_CSV = "data/garba-tickets-data.csv"
+OUTPUT_CSV = "data/tosend.csv"
+SENT_CSV = "data/sent.csv"
+
+def prepare_data():
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        print("❌ Error: SUPABASE_URL and SUPABASE_KEY must be set in .env file.")
+        return
+
+    print("🔌 Connecting to Supabase...")
+    supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+    print(f"📖 Reading data from {INPUT_CSV}...")
+    df = pd.read_csv(INPUT_CSV)
+    df.columns = df.columns.str.strip().str.lower()
+    records = df.to_dict('records')
+    
+    print(f"⬆️ Uploading {len(records)} records to table '{TABLE_NAME}'...")
+    try:
+        response = supabase.table(TABLE_NAME).insert(records).execute()
+        inserted_data = response.data
+        if not inserted_data:
+            print("⚠️ No data returned from Supabase.")
+            return
+            
+        print("✅ Data successfully uploaded!")
+        tosend_df = pd.DataFrame(inserted_data)
+        
+        # Now remove already sent emails
+        if os.path.exists(SENT_CSV):
+            sent_df = pd.read_csv(SENT_CSV)
+            if not sent_df.empty:
+                merged_df = pd.merge(tosend_df, sent_df, how='outer', indicator=True)
+                tosend_df = merged_df[merged_df['_merge'] == 'left_only'].drop(columns=['_merge'])
+                print(f"🧹 Removed {len(inserted_data) - len(tosend_df)} already sent records.")
+        
+        tosend_df.to_csv(OUTPUT_CSV, index=False)
+        print(f"💾 Saved updated data to {OUTPUT_CSV}")
+        
+    except Exception as e:
+        print(f"❌ Failed to prepare data: {e}")
+
+if __name__ == "__main__":
+    prepare_data()

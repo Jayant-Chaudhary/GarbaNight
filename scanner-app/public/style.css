@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+    --bg-maroon: #4a0e17; /* Dark Maroon */
+    --gold: #dfb15b; /* Yellow to Gold */
+    --white: #ffffff;
+    --success: #2e7d32;
+    --warning: #dfb15b;
+    --error: #c62828;
+    
+    --card-bg: #5c1420; /* Slightly lighter maroon for cards */
+    --text-main: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-maroon);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Minimal Solid Card */
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    /* Clean flat look, no glow */
+}
+
+#reader-container {
+    transition: border-color 0.3s ease;
+    border: 3px solid transparent;
+}
+
+#reader {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Simple solid border animations (no glow) */
+@keyframes solidGreen {
+    0% { border-color: transparent; }
+    50% { border-color: var(--success); }
+    100% { border-color: transparent; }
+}
+
+@keyframes solidYellow {
+    0% { border-color: transparent; }
+    50% { border-color: var(--warning); }
+    100% { border-color: transparent; }
+}
+
+@keyframes solidRed {
+    0% { border-color: transparent; }
+    50% { border-color: var(--error); }
+    100% { border-color: transparent; }
+}
+
+.scan-success {
+    animation: solidGreen 1.5s infinite;
+}
+
+.scan-warning {
+    animation: solidYellow 1.5s infinite;
+}
+
+.scan-error {
+    animation: solidRed 1.5s infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Result Container */
+#result-container {
+    transition: all 0.3s ease;
+}
+
+#result-status {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.status-success {
+    color: var(--success);
+}
+
+.status-warning {
+    color: var(--warning);
+}
+
+.status-error {
+    color: var(--error);
+}
+
+.details-card {
+    text-align: left;
+    background: rgba(0, 0, 0, 0.15); /* Minimal contrast */
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    margin-bottom: 25px;
+}
+
+.details-card p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    color: var(--white);
+}
+
+.details-card span {
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* Minimal Flat Button */
+.btn {
+    background-color: var(--gold);
+    color: var(--bg-maroon);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: #f3c773; /* Slightly lighter gold */
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Scanning Laser */
+#scanner-laser {
+    position: absolute;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background-color: var(--gold);
+    z-index: 10;
+    opacity: 0.8;
+}
+
+.laser-active {
+    animation: scan-laser 2s infinite ease-in-out;
+}
+
+@keyframes scan-laser {
+    0% { top: 15%; }
+    50% { top: 85%; }
+    100% { top: 15%; }
+}
