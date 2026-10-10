@@ -23,6 +23,21 @@ def prepare_data():
     print(f"📖 Reading data from {INPUT_CSV}...")
     df = pd.read_csv(INPUT_CSV)
     df.columns = df.columns.str.strip().str.lower()
+    
+    # Filter out already sent emails BEFORE inserting to Supabase
+    if os.path.exists(SENT_CSV):
+        sent_df = pd.read_csv(SENT_CSV)
+        if not sent_df.empty and 'email' in sent_df.columns:
+            initial_count = len(df)
+            df = df[~df['email'].isin(sent_df['email'])]
+            removed_count = initial_count - len(df)
+            print(f"🧹 Filtered out {removed_count} already sent records.")
+            
+    if df.empty:
+        print("✅ No new records to upload. Everything is up to date!")
+        pd.DataFrame().to_csv(OUTPUT_CSV, index=False)
+        return
+
     records = df.to_dict('records')
     
     print(f"⬆️ Uploading {len(records)} records to table '{TABLE_NAME}'...")
@@ -36,16 +51,8 @@ def prepare_data():
         print("✅ Data successfully uploaded!")
         tosend_df = pd.DataFrame(inserted_data)
         
-        # Now remove already sent emails
-        if os.path.exists(SENT_CSV):
-            sent_df = pd.read_csv(SENT_CSV)
-            if not sent_df.empty:
-                merged_df = pd.merge(tosend_df, sent_df, how='outer', indicator=True)
-                tosend_df = merged_df[merged_df['_merge'] == 'left_only'].drop(columns=['_merge'])
-                print(f"🧹 Removed {len(inserted_data) - len(tosend_df)} already sent records.")
-        
         tosend_df.to_csv(OUTPUT_CSV, index=False)
-        print(f"💾 Saved updated data to {OUTPUT_CSV}")
+        print(f"💾 Saved {len(tosend_df)} new records to {OUTPUT_CSV}")
         
     except Exception as e:
         print(f"❌ Failed to prepare data: {e}")

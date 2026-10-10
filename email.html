@@ -1,76 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
   <title>Your Garba Night Pass</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Cabin+Condensed:wght@400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: light only;
+      supported-color-schemes: light only;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffe6c4 !important;
+      background-image: linear-gradient(#ffe6c4, #ffe6c4) !important;
+    }
+
+    img {
+      border: 0;
+      outline: none;
+      text-decoration: none;
+    }
+  </style>
 </head>
-<body style="margin:0; padding:0; background-color:#fff7f0; font-family: 'Segoe UI', sans-serif;">
-  <table align="center" width="100%" cellpadding="0" cellspacing="0" style="background-color:#fff7f0; max-width:650px; margin:auto; border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
 
-    <!-- HEADER -->
+<body style="margin:0; padding:0; background-color:#ffe6c4; background-image:linear-gradient(#ffe6c4, #ffe6c4);">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffe6c4"
+    style="background-color:#ffe6c4; background-image:linear-gradient(#ffe6c4, #ffe6c4);">
     <tr>
-      <td style="text-align:center; background-color:#fff; padding:0; border-bottom:4px solid #b91c1c;">
-        <img src="https://lh3.googleusercontent.com/d/1flQFTa7Yo8ZouwF9jmG5CxoM17Mb7IcF" alt="Garba Night Header" style="width:100%; max-width:650px; display:block;">
+      <td align="center" style="padding:20px 10px;">
+
+        <table role="presentation" width="650" cellpadding="0" cellspacing="0" border="0"
+          style="width:100%; max-width:650px; font-family:'Cabin Condensed','Trebuchet MS',Arial,sans-serif;">
+
+          <!-- HEADER IMAGE (replace src with your header image link) -->
+          <tr>
+            <td style="padding:0 0 8px 0; text-align:center;">
+              <img src="https://lh3.googleusercontent.com/d/1UU1wz6tlu7Accv1Lt9ViWG4xMhajCYfj"
+                alt="Garba Night Entry Pass" width="650"
+                style="width:100%; max-width:650px; display:block; height:auto;">
+            </td>
+          </tr>
+
+          <!-- MAROON BANNER -->
+          <tr>
+            <td align="center" bgcolor="#a00a0f"
+              style="background-color:#a00a0f; background-image:radial-gradient(circle at center, #c01015 0%, #8b0000 100%); border-radius:10px; padding:32px 15px; text-align:center;">
+              <h1
+                style="margin:0; color:#ffbd59; font-family:'Fraunces',Georgia,serif; font-size:28px; font-weight:700; line-height:1.2;">
+                Garba Night 2026</h1>
+              <p style="margin:18px 0 0 0; color:#ffffff; font-size:16px;">Garba &nbsp;| Music | Fun</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:8px; line-height:8px; font-size:8px;">&nbsp;</td>
+          </tr>
+
+          <!-- TITLE CARD -->
+          <tr>
+            <td align="center" bgcolor="#fff6ee"
+              style="background-color:#fff6ee; background-image:linear-gradient(#fff6ee, #fff6ee); border-radius:10px; padding:12px 15px; text-align:center;">
+              <h2
+                style="margin:0; color:#c01c1c; font-family:'Fraunces',Georgia,serif; font-size:24px; font-weight:700;">
+                Your Garba Night Pass 🎟️</h2>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:8px; line-height:8px; font-size:8px;">&nbsp;</td>
+          </tr>
+
+          <!-- INTRO CARD -->
+          <tr>
+            <td align="center" bgcolor="#fff6ee"
+              style="background-color:#fff6ee; background-image:linear-gradient(#fff6ee, #fff6ee); border-radius:10px; padding:14px 20px; text-align:center;">
+              <p style="margin:0; color:#8b1a1a; font-size:16px; line-height:1.5;">
+                Thank you for registering for Garba Night 2026! Your pass is ready — get ready to dance the night away!
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:8px; line-height:8px; font-size:8px;">&nbsp;</td>
+          </tr>
+
+          <!-- ENTRY PASS CARD -->
+          <tr>
+            <td align="center" bgcolor="#fff6ee"
+              style="background-color:#fff6ee; background-image:linear-gradient(#fff6ee, #fff6ee); border:1px solid #e3c8a8; border-radius:18px; padding:28px 15px 20px; text-align:center;">
+              <h3
+                style="margin:0 0 30px 0; color:#b8570f; font-family:'Fraunces',Georgia,serif; font-size:22px; font-weight:700; letter-spacing:4px;">
+                 ✦ &nbsp;ENTRY PASS&nbsp; ✦ 
+              </h3>
+
+              <p style="margin:14px 0; font-size:16px; color:#7a1c1c; font-weight:700;">
+                Name: <span style="color:#c01c1c;">{{Name}}</span>
+              </p>
+              <p style="margin:14px 0; font-size:16px; color:#7a1c1c; font-weight:700;">
+                Roll No: <span style="color:#c01c1c;">{{Roll No}}</span>
+              </p>
+              <p style="margin:14px 0; font-size:16px; color:#3a1414; font-weight:700;">
+                <span style="color:#7a1c1c;">Date:</span> 11th October 2026 (Sunday)
+              </p>
+              <p style="margin:14px 0; font-size:16px; color:#3a1414; font-weight:700;">
+                <span style="color:#7a1c1c;">Time:</span> 5:30 PM onwards
+              </p>
+              <p style="margin:14px 0; font-size:16px; color:#3a1414; font-weight:700;">
+                <span style="color:#7a1c1c;">Venue:</span> LT Garden, ABV-IIITM Gwalior
+              </p>
+
+              <p style="margin:18px 0 0 0; color:#3a1414; font-size:14px; letter-spacing:1px;">
+                *************************************
+              </p>
+            </td>
+          </tr>
+
+          <!-- FOOTNOTE TEXT -->
+          <tr>
+            <td align="center" style="padding:20px 10px 0; text-align:center;">
+              <p style="margin:0 0 18px 0; color:#8b1a1a; font-size:16px; font-weight:700;">
+                Show this Entry Pass Pdf at the entrance
+              </p>
+              <p style="margin:0; color:#3a1414; font-size:14px; font-weight:700; line-height:1.5;">
+                Please bring this pass along with the college ID for entry. Keep it safe — your Garba Night awaits!
+              </p>
+              <div style="height:2px; background:#e3c8a8; margin:30px 15px 0;"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:20px; line-height:20px; font-size:20px;">&nbsp;</td>
+          </tr>
+
+          <!-- CONNECT WITH US -->
+          <tr>
+            <td align="center" bgcolor="#fff6ee"
+              style="background-color:#fff6ee; background-image:linear-gradient(#fff6ee, #fff6ee); border-radius:10px; padding:22px 15px 20px; text-align:center;">
+              <h3
+                style="color:#c01c1c; font-family:'Fraunces',Georgia,serif; font-size:18px; font-weight:700; margin:0 0 15px;">
+                Connect With Us</h3>
+              <div style="margin:0;">
+                <a href="mailto:ieeestudentbranch@iiitm.ac.in" style="margin:0 12px; display:inline-block;">
+                  <img src="https://lh3.googleusercontent.com/d/1NnGhwghBViSqWQMol3uw0AWdXUDlj7G4" width="36"
+                    height="36" alt="Gmail">
+                </a>
+                <a href="https://www.linkedin.com/in/abv-iiitm-ieee-student-branch/"
+                  style="margin:0 12px; display:inline-block;">
+                  <img src="https://lh3.googleusercontent.com/d/1_AMU8c_9eiRBcLgPpUMVTIgpo6L1503w" width="36"
+                    height="36" alt="LinkedIn">
+                </a>
+                <a href="https://www.instagram.com/abv_iiitm_ieee" style="margin:0 12px; display:inline-block;">
+                  <img src="https://lh3.googleusercontent.com/d/1JPmmramfvqi9VGaErJ8Zc1P6MmmZAzjE" width="36"
+                    height="36" alt="Instagram">
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:8px; line-height:8px; font-size:8px;">&nbsp;</td>
+          </tr>
+
+          <!-- FOOTER CARD -->
+          <tr>
+            <td align="center" bgcolor="#fff6ee"
+              style="background-color:#fff6ee; background-image:linear-gradient(#fff6ee, #fff6ee); padding:25px 15px 22px; text-align:center;">
+              <div
+                style="color:#c01c1c; font-family:'Fraunces',Georgia,serif; font-size:18px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">
+                IEEE STUDENT BRANCH
+              </div>
+
+              <!-- LOGO (replace src with your logo link) -->
+              <div style="margin:15px 0;">
+                <img src="https://lh3.googleusercontent.com/d/1JzCEylXtoVeyeLVcjNsWJmq8AyDYPM61"
+                  alt="IEEE Student Branch ABV-IIITM" width="150"
+                  style="display:inline-block; width:150px; max-width:60%; height:auto;">
+              </div>
+
+              <p style="color:#8b1a1a; font-size:16px; font-weight:700; margin:10px 0;">
+                Excited to see you at Garba Night!
+              </p>
+              <p style="color:#a56a3a; font-size:14px; font-weight:700; margin:6px 0 0;">
+                Warm Regards, IEEE Student Branch, ABV-IIITM
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
       </td>
     </tr>
-
-    <!-- CONTENT -->
-    <tr>
-      <td style="padding: 30px 5px; background-color:#fff; border-radius:16px;">
-        <h2 style="text-align:center; color:#b91c1c; font-size:25px; margin:0; font-family:Georgia, serif; letter-spacing:1px;">Your Garba Night Pass 🎟️</h2>
-
-        <p style="text-align:center; font-size:16px; color:#444; line-height:1.7; margin-top:12px;">
-          Thank you for registering for <b style="color:#b91c1c;">Garba Night 2025</b>!  
-          Your pass is ready — get ready to dance the night away!
-        </p>
-
-        <!-- PASS DETAILS -->
-        <div style="margin:20px auto; border-radius:12px; padding:18px; background:#fff8f1; max-width:85%; box-shadow:0 2px 8px rgba(0,0,0,0.05); border:1px solid #f0d5c3;">
-          <p style="margin:8px 0; font-size:16px; color:#b45309;"><b>Name:</b> {{Name}}</p>
-          <p style="margin:8px 0; font-size:16px; color:#b45309;"><b>Date:</b> 28th September (Sunday)</p>
-          <p style="margin:8px 0; font-size:16px; color:#b45309;"><b>Time:</b> 6:30 PM onwards</p>
-          <p style="margin:8px 0; font-size:16px; color:#b45309;"><b>Venue:</b> LT Garden, ABV-IIITM Gwalior</p>
-        </div>
-
-        <p style="text-align:center; font-size:15px; color:#444; line-height:1.7; margin-top:20px;">
-          Please bring this pass along with a valid ID for entry.  
-          Keep it safe — your Garba Night awaits!
-        </p>
-      </td>
-    </tr>
-
-    <!-- FOOTER -->
-    <tr>
-      <td style="background:#fdf6e3; padding:0; border-radius:0 0 24px 24px; position:relative;">
-        <div style="background:#fdf6e3; border-top:3px solid #e0c097; border-radius:0 0 24px 24px; margin:0 auto; max-width:650px; overflow:hidden; position:relative;">
-          <div style="padding:16px; text-align:center; border-radius:0 0 24px 24px;">
-            <h3 style="color:#7f1d1d; font-size:16px; font-weight:600; margin:0 0 10px; text-transform:uppercase; letter-spacing:0.5px;">Connect With Us</h3>
-
-            <div style="margin:10px 0 16px;">
-              <a href="mailto:ieeestudentbranch@iiitm.ac.in" style="margin:0 12px; display:inline-block;">
-                <img src="https://lh3.googleusercontent.com/d/1NnGhwghBViSqWQMol3uw0AWdXUDlj7G4" width="36" height="36" alt="Gmail">
-              </a>
-              <a href="https://www.linkedin.com/in/abv-iiitm-ieee-student-branch/" style="margin:0 12px; display:inline-block;">
-                <img src="https://lh3.googleusercontent.com/d/1_AMU8c_9eiRBcLgPpUMVTIgpo6L1503w" width="36" height="36" alt="LinkedIn">
-              </a>
-              <a href="https://www.instagram.com/abv_iiitm_ieee" style="margin:0 12px; display:inline-block;">
-                <img src="https://lh3.googleusercontent.com/d/1JPmmramfvqi9VGaErJ8Zc1P6MmmZAzjE" width="36" height="36" alt="Instagram">
-              </a>
-            </div>
-
-            <div style="height:1px; background:rgba(127,29,29,0.2); margin:0 20px 12px;"></div>
-
-            <div>
-              <span style="color:#7f1d1d; font-size:14px; font-weight:600; text-transform:uppercase;">IEEE Student Branch</span>
-              <p style="color:#5c4033; font-size:13px; margin:6px 0;">Excited to see you at Garba Night!</p>
-              <p style="color:#7f1d1d; font-size:13px; margin:2px 0 0;">Warm Regards,<br>IEEE Student Branch, ABV-IIITM</p>
-            </div>
-          </div>
-        </div>
-      </td>
-    </tr>
-
   </table>
 </body>
+
 </html>

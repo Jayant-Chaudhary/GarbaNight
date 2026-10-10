@@ -4,15 +4,10 @@ document.addEventListener("DOMContentLoaded", () => {
     html5QrCode = new Html5Qrcode("reader");
 
     const startBtn = document.getElementById('start-scan-btn');
-    const stopBtn = document.getElementById('stop-scan-btn');
     const scanAgainBtn = document.getElementById('scan-again-btn');
 
     startBtn.addEventListener('click', () => {
         startScanner();
-    });
-
-    stopBtn.addEventListener('click', () => {
-        stopScanner();
     });
 
     scanAgainBtn.addEventListener('click', () => {
@@ -23,13 +18,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function startScanner() {
     const readerContainer = document.getElementById('reader-container');
-    const startBtn = document.getElementById('start-scan-btn');
-    const stopBtn = document.getElementById('stop-scan-btn');
+    const controls = document.getElementById('scanner-controls');
     const laser = document.getElementById('scanner-laser');
 
     readerContainer.classList.remove('hidden');
-    startBtn.classList.add('hidden');
-    stopBtn.classList.remove('hidden');
+    controls.classList.add('hidden');
     
     // Show laser
     laser.classList.remove('hidden');
@@ -49,21 +42,19 @@ function startScanner() {
     ).catch(err => {
         console.error("Error starting scanner", err);
         alert("Could not start camera. Please ensure permissions are granted.");
-        stopScanner();
+        document.getElementById('scanner-controls').classList.remove('hidden');
     });
 }
 
 function stopScanner() {
     const readerContainer = document.getElementById('reader-container');
-    const startBtn = document.getElementById('start-scan-btn');
-    const stopBtn = document.getElementById('stop-scan-btn');
+    const controls = document.getElementById('scanner-controls');
     const laser = document.getElementById('scanner-laser');
 
     if (html5QrCode && html5QrCode.isScanning) {
         html5QrCode.stop().then(() => {
             readerContainer.classList.add('hidden');
-            stopBtn.classList.add('hidden');
-            startBtn.classList.remove('hidden');
+            controls.classList.remove('hidden');
             laser.classList.add('hidden');
             laser.classList.remove('laser-active');
         }).catch(err => {
@@ -71,8 +62,7 @@ function stopScanner() {
         });
     } else {
         readerContainer.classList.add('hidden');
-        stopBtn.classList.add('hidden');
-        startBtn.classList.remove('hidden');
+        controls.classList.remove('hidden');
         laser.classList.add('hidden');
         laser.classList.remove('laser-active');
     }
@@ -86,8 +76,6 @@ async function onScanSuccess(decodedText, decodedResult) {
     // Stop scanning once we get a result to prevent duplicate requests
     if (html5QrCode && html5QrCode.isScanning) {
         await html5QrCode.stop().catch(e => console.error("Error stopping", e));
-        document.getElementById('stop-scan-btn').classList.add('hidden');
-        document.getElementById('start-scan-btn').classList.remove('hidden');
         const laser = document.getElementById('scanner-laser');
         laser.classList.add('hidden');
         laser.classList.remove('laser-active');
@@ -142,20 +130,19 @@ function showResultState(message, status, data = null) {
     statusEl.className = ''; 
     
     const readerContainer = document.getElementById('reader-container');
-    readerContainer.className = 'glass-card hidden'; 
+    readerContainer.classList.add('hidden'); // Always hide the camera feed box when showing results
+    
+    resultContainer.classList.remove('scan-success', 'scan-warning', 'scan-error');
 
     if (status === 'success') {
         statusEl.classList.add('status-success');
-        readerContainer.classList.add('scan-success');
-        readerContainer.classList.remove('hidden'); // Show border animation
+        resultContainer.classList.add('scan-success');
     } else if (status === 'warning') {
         statusEl.classList.add('status-warning');
-        readerContainer.classList.add('scan-warning');
-        readerContainer.classList.remove('hidden');
+        resultContainer.classList.add('scan-warning');
     } else if (status === 'error') {
         statusEl.classList.add('status-error');
-        readerContainer.classList.add('scan-error');
-        readerContainer.classList.remove('hidden');
+        resultContainer.classList.add('scan-error');
     }
     
     if (data) {
@@ -175,7 +162,10 @@ function showResultState(message, status, data = null) {
 }
 
 function resetUI() {
-    document.getElementById('result-container').classList.add('hidden');
+    const resultContainer = document.getElementById('result-container');
+    resultContainer.classList.add('hidden');
+    resultContainer.classList.remove('scan-success', 'scan-warning', 'scan-error');
+    
     document.getElementById('participant-details').classList.add('hidden');
     document.getElementById('scan-again-btn').classList.add('hidden');
     document.getElementById('reader-container').className = 'glass-card hidden';

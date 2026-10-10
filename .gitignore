@@ -1,3 +1,7 @@
 .venv
 node_modules
 .env
+token.pickle
+credentials.json
+client_secret_*.json
+gen

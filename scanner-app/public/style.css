@@ -64,35 +64,20 @@ header {
     overflow: hidden;
 }
 
-/* Simple solid border animations (no glow) */
-@keyframes solidGreen {
-    0% { border-color: transparent; }
-    50% { border-color: var(--success); }
-    100% { border-color: transparent; }
-}
-
-@keyframes solidYellow {
-    0% { border-color: transparent; }
-    50% { border-color: var(--warning); }
-    100% { border-color: transparent; }
-}
-
-@keyframes solidRed {
-    0% { border-color: transparent; }
-    50% { border-color: var(--error); }
-    100% { border-color: transparent; }
-}
-
+/* Solid border colors for visual confirmation */
 .scan-success {
-    animation: solidGreen 1.5s infinite;
+    border-color: var(--success) !important;
+    box-shadow: 0 0 15px rgba(46, 125, 50, 0.5);
 }
 
 .scan-warning {
-    animation: solidYellow 1.5s infinite;
+    border-color: var(--warning) !important;
+    box-shadow: 0 0 15px rgba(223, 177, 91, 0.5);
 }
 
 .scan-error {
-    animation: solidRed 1.5s infinite;
+    border-color: var(--error) !important;
+    box-shadow: 0 0 15px rgba(198, 40, 40, 0.5);
 }
 
 .hidden {
@@ -102,6 +87,7 @@ header {
 /* Result Container */
 #result-container {
     transition: all 0.3s ease;
+    border: 3px solid transparent;
 }
 
 #result-status {

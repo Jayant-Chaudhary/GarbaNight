@@ -37,8 +37,8 @@ if not os.path.exists(FAILED_FILE):
     pd.DataFrame(columns=df.columns).to_csv(FAILED_FILE, index=False)
 
 
-def create_personalized_html(template, name):
-    return template.replace("{{Name}}", name)
+def create_personalized_html(template, name, roll):
+    return template.replace("{{Name}}", name).replace("{{Roll No}}", roll)
 
 
 def create_message_with_attachment(sender, to, subject, html_body, pdf_path):
@@ -96,7 +96,7 @@ if __name__ == "__main__":
                 pd.DataFrame([row]).to_csv(FAILED_FILE, mode="a", header=False, index=False)
                 continue
 
-            personalized_html = create_personalized_html(html_template, name)
+            personalized_html = create_personalized_html(html_template, name, roll)
             msg_body = create_message_with_attachment(sender, recipient, SUBJECT, personalized_html, pdf_path)
 
             if send_message(service, "me", msg_body, idx):
