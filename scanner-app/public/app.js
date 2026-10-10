@@ -1,6 +1,109 @@
 let html5QrCode;
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Login System
+    if (localStorage.getItem('scanner_token')) {
+        document.getElementById('login-overlay').classList.add('hidden');
+        updateStats();
+    }
+
+    document.getElementById('login-btn').addEventListener('click', async () => {
+        const password = document.getElementById('password-input').value;
+        const errorEl = document.getElementById('login-error');
+        errorEl.style.display = 'none';
+        
+        try {
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                localStorage.setItem('scanner_token', data.token);
+                document.getElementById('login-overlay').classList.add('hidden');
+                updateStats();
+            } else {
+                errorEl.style.display = 'block';
+                errorEl.textContent = data.message || 'Login failed';
+            }
+        } catch (e) {
+            errorEl.style.display = 'block';
+            errorEl.textContent = 'Network error';
+        }
+    });
+
+    // History System
+    let historyData = [];
+
+    document.getElementById('view-history-btn').addEventListener('click', async () => {
+        document.getElementById('history-overlay').classList.remove('hidden');
+        const list = document.getElementById('history-list');
+        document.getElementById('history-search').value = '';
+        list.innerHTML = '<p>Loading...</p>';
+        
+        try {
+            const res = await fetch('/api/history');
+            const data = await res.json();
+            if (data.success && data.data.length > 0) {
+                historyData = data.data;
+                renderHistory(historyData);
+            } else {
+                historyData = [];
+                list.innerHTML = '<p>No scans found yet.</p>';
+            }
+        } catch (e) {
+            list.innerHTML = '<p>Error loading history.</p>';
+        }
+    });
+
+    document.getElementById('history-search').addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        const filtered = historyData.filter(item => 
+            item.name.toLowerCase().includes(term) || 
+            item.roll.toLowerCase().includes(term)
+        );
+        renderHistory(filtered);
+    });
+
+    function renderHistory(dataList) {
+        const list = document.getElementById('history-list');
+        if (dataList.length === 0) {
+            list.innerHTML = '<p style="text-align:center;">No matching scans.</p>';
+            return;
+        }
+
+        let tableHTML = `
+        <table style="width:100%; border-collapse: collapse; text-align: left; color: var(--white); background: rgba(0,0,0,0.2); border-radius: 8px; overflow: hidden;">
+            <thead style="background: rgba(0,0,0,0.4);">
+                <tr>
+                    <th style="padding: 12px 10px; color: var(--gold);">Name</th>
+                    <th style="padding: 12px 10px; color: var(--gold);">Roll</th>
+                    <th style="padding: 12px 10px; color: var(--gold);">Time</th>
+                </tr>
+            </thead>
+            <tbody>
+        `;
+        
+        tableHTML += dataList.map(item => {
+            const timeStr = item.scanned_at ? new Date(item.scanned_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'N/A';
+            return `
+                <tr style="border-top: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 12px 10px; font-weight: bold;">${item.name}</td>
+                    <td style="padding: 12px 10px; color: var(--gold);">${item.roll}</td>
+                    <td style="padding: 12px 10px; font-size: 0.9em; color: #ccc;">${timeStr}</td>
+                </tr>
+            `;
+        }).join('');
+        
+        tableHTML += `</tbody></table>`;
+        list.innerHTML = tableHTML;
+    }
+
+    document.getElementById('close-history-btn').addEventListener('click', () => {
+        document.getElementById('history-overlay').classList.add('hidden');
+    });
+
     html5QrCode = new Html5Qrcode("reader");
 
     const startBtn = document.getElementById('start-scan-btn');
@@ -105,6 +208,7 @@ async function onScanSuccess(decodedText, decodedResult) {
 
         if (data.success) {
             showResultState('Ticket Valid!', 'success', data.data);
+            updateStats();
         } else {
             if (data.message && data.message.includes('already been scanned')) {
                 showResultState(data.message, 'warning', data.data);
@@ -169,4 +273,18 @@ function resetUI() {
     document.getElementById('participant-details').classList.add('hidden');
     document.getElementById('scan-again-btn').classList.add('hidden');
     document.getElementById('reader-container').className = 'glass-card hidden';
+}
+
+async function updateStats() {
+    try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById('stat-scanned').textContent = data.scanned;
+            document.getElementById('stat-total').textContent = data.total;
+            document.getElementById('scan-stats').style.display = 'block';
+        }
+    } catch (e) {
+        console.error("Error fetching stats:", e);
+    }
 }

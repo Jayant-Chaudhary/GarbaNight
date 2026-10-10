@@ -49,7 +49,11 @@ app.get('/api/verify-ticket/:id', async (req, res) => {
         }
 
         // Mark as scanned
-        const { error: updateError } = await supabase.from(tableName).update({ scanned: true }).eq('id', ticketId);
+        const scannedTime = new Date().toISOString();
+        const { error: updateError } = await supabase.from(tableName).update({ 
+            scanned: true,
+            scanned_at: scannedTime
+        }).eq('id', ticketId);
         if (updateError) {
              console.error("Supabase Update Error:", updateError.message);
         }
@@ -63,6 +67,74 @@ app.get('/api/verify-ticket/:id', async (req, res) => {
     } catch (err) {
         console.error("Server Error:", err);
         return res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+});
+
+// API Endpoint for Login
+app.post('/api/login', async (req, res) => {
+    try {
+        const { password } = req.body;
+        const email = 'testuser@garbanight.com'; // Hardcoded test user email
+        
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            return res.json({ success: false, message: 'Invalid password' });
+        }
+        
+        return res.json({ success: true, token: data.session.access_token });
+    } catch (err) {
+        return res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
+// API Endpoint to get scan history
+app.get('/api/history', async (req, res) => {
+    try {
+        const tableName = process.env.SUPABASE_TABLE_NAME || 'attendees';
+        
+        const { data, error } = await supabase
+            .from(tableName)
+            .select('name, roll, scanned_at')
+            .eq('scanned', true)
+            .order('scanned_at', { ascending: false, nullsFirst: false })
+            .limit(50); // Show last 50 entries
+            
+        if (error) {
+            console.error("History Error:", error.message);
+            return res.json({ success: false, data: [] });
+        }
+        
+        return res.json({ success: true, data: data || [] });
+    } catch (err) {
+        return res.status(500).json({ success: false });
+    }
+});
+
+// API Endpoint to get stats
+app.get('/api/stats', async (req, res) => {
+    try {
+        const tableName = process.env.SUPABASE_TABLE_NAME || 'attendees';
+        
+        const { count: totalCount, error: totalError } = await supabase
+            .from(tableName)
+            .select('*', { count: 'exact', head: true });
+            
+        const { count: scannedCount, error: scannedError } = await supabase
+            .from(tableName)
+            .select('*', { count: 'exact', head: true })
+            .eq('scanned', true);
+            
+        if (totalError || scannedError) {
+            return res.json({ success: false });
+        }
+        
+        return res.json({ success: true, total: totalCount || 0, scanned: scannedCount || 0 });
+    } catch (err) {
+        return res.status(500).json({ success: false });
     }
 });
 

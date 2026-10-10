@@ -15,6 +15,7 @@ def generate_ticket(
     name,
     code,
     third_field="HSDVCI7277BI",  # Default hash value
+    shorthand_code="TEST",
     output_dir="gen"
 ):
     os.makedirs(output_dir, exist_ok=True)
@@ -26,11 +27,11 @@ def generate_ticket(
     # Default to black or dark color for text (adjust as needed)
     c.setFillColorRGB(0, 0, 0)
 
-    # Draw name and code (Left aligned at x=410)
-    c.drawString(410, 138, str(name).upper().strip())
+    # Draw name and code (Left aligned at x=395)
+    c.drawString(395, 138, str(name).upper().strip())
     
     c.setFont("CantoraOne", 14)
-    c.drawString(410, 115, str(code).upper().strip())
+    c.drawString(400, 115, str(code).upper().strip())
 
     # Generate QR Code using the Supabase ID
     qr_data = f"{third_field}"
@@ -58,6 +59,11 @@ def generate_ticket(
     # Draw QR code at given position and size
     c.drawImage(qr_img_reader, qr_x, qr_y, width=qr_size, height=qr_size)
 
+    # Shorthand ID for search recovery
+    c.setFont("CantoraOne", 12)
+    c.setFillColorRGB(0, 0, 0)
+    c.drawCentredString(256, 45, f"ID: {shorthand_code}")
+
     c.save()
 
     # Merge overlay onto original PDF
@@ -81,7 +87,11 @@ def generate_ticket(
 
 
 def batch_generate(csv_file, input_pdf):
-    df = pd.read_csv(csv_file)
+    try:
+        df = pd.read_csv(csv_file)
+    except pd.errors.EmptyDataError:
+        print("✅ No new records to generate passes for.")
+        return
     df.columns = df.columns.str.strip().str.lower()
 
     if not {"name", "roll", "id"}.issubset(df.columns):
@@ -91,6 +101,7 @@ def batch_generate(csv_file, input_pdf):
         name = str(row["name"]).strip()
         code = str(row["roll"]).strip()
         record_id = str(row["id"]).strip()
+        sh_code = str(row["shorthand_code"]).strip() if "shorthand_code" in row else record_id[:4].upper()
 
         if not code or code.lower() == "nan":
             continue
@@ -99,7 +110,7 @@ def batch_generate(csv_file, input_pdf):
         verification_url = f"{record_id}"
 
         # Adjust coordinates below based on where you want the QR and text to appear
-        generate_ticket(input_pdf, name, code, third_field=verification_url)
+        generate_ticket(input_pdf, name, code, third_field=verification_url, shorthand_code=sh_code)
 
 
 if __name__ == "__main__":

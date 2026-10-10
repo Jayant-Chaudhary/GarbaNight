@@ -64,20 +64,35 @@ header {
     overflow: hidden;
 }
 
-/* Solid border colors for visual confirmation */
+/* Solid backgrounds for visual confirmation */
 .scan-success {
+    background-color: var(--success) !important;
     border-color: var(--success) !important;
     box-shadow: 0 0 15px rgba(46, 125, 50, 0.5);
+    color: var(--white) !important;
+}
+.scan-success h2, .scan-success p, .scan-success span {
+    color: var(--white) !important;
 }
 
 .scan-warning {
+    background-color: var(--warning) !important;
     border-color: var(--warning) !important;
     box-shadow: 0 0 15px rgba(223, 177, 91, 0.5);
+    color: var(--bg-maroon) !important;
+}
+.scan-warning h2, .scan-warning p, .scan-warning span {
+    color: var(--bg-maroon) !important;
 }
 
 .scan-error {
+    background-color: var(--error) !important;
     border-color: var(--error) !important;
     box-shadow: 0 0 15px rgba(198, 40, 40, 0.5);
+    color: var(--white) !important;
+}
+.scan-error h2, .scan-error p, .scan-error span {
+    color: var(--white) !important;
 }
 
 .hidden {

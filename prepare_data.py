@@ -38,6 +38,26 @@ def prepare_data():
         pd.DataFrame().to_csv(OUTPUT_CSV, index=False)
         return
 
+    import random, string
+    
+    # Fetch existing shorthand codes to ensure uniqueness
+    existing_codes = set()
+    try:
+        existing_response = supabase.table(TABLE_NAME).select("shorthand_code").execute()
+        if existing_response.data:
+            existing_codes = {r["shorthand_code"] for r in existing_response.data if r.get("shorthand_code")}
+    except Exception as e:
+        print("⚠️ Could not fetch existing shorthand codes. Ensure 'shorthand_code' column is created in Supabase.")
+        
+    def generate_unique_code():
+        while True:
+            code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
+            if code not in existing_codes:
+                existing_codes.add(code)
+                return code
+
+    df["shorthand_code"] = [generate_unique_code() for _ in range(len(df))]
+
     records = df.to_dict('records')
     
     print(f"⬆️ Uploading {len(records)} records to table '{TABLE_NAME}'...")
